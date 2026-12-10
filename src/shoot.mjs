@@ -23,7 +23,7 @@ function backoff(ms) {
 
 export async function openPool(o) {
   const browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" })).catch(() => {
-    throw new Error("no browser found. Install one with: npx playwright install chromium")
+    throw Object.assign(new Error("no browser found. Install Chrome, or run: npx playwright install chromium"), { exitCode: 5 })
   })
   const free = []
   for (let i = 0; i < o.concurrency; i++) {
