@@ -1,6 +1,6 @@
 {
   "name": "wayback-timeline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See how any website's homepage changed over time: screenshots every distinct design from the Wayback Machine into one shareable page",
   "keywords": [
     "wayback-machine",
