@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs"
+import { spawn } from "node:child_process"
 import path from "node:path"
 import { parseArgs } from "node:util"
 import { captures, periods } from "../src/cdx.mjs"
@@ -41,6 +42,7 @@ Options
   --out <dir>           output folder (./<site>)
   --cache <dir>         screenshot cache, reused on re-runs (./.wayback-cache)
   --fresh               ignore cached screenshots for this site and settings
+  --no-open             don't open the page in your browser when done
   -v, --version         print the version
   -h, --help            show this help
 
@@ -68,6 +70,7 @@ try {
     out: { type: "string" },
     cache: { type: "string", default: ".wayback-cache" },
     fresh: { type: "boolean", default: false },
+    "no-open": { type: "boolean", default: false },
     help: { type: "boolean", short: "h", default: false },
     version: { type: "boolean", short: "v", default: false },
   },
@@ -238,3 +241,10 @@ const file = await render(designs, site, outDir, o)
 const mb = fs.statSync(file).size / 1e6
 const secs = Math.round((Date.now() - t0) / 1000)
 console.log(`${stamp()} done in ${secs >= 120 ? `${Math.round(secs / 60)} min` : `${secs}s`}: ${path.relative(process.cwd(), file)}${o.single ? ` (${mb.toFixed(1)} MB)` : ""}`)
+
+if (!a["no-open"] && process.stdout.isTTY) {
+  const [cmd, args] = process.platform === "darwin" ? ["open", [file]] : process.platform === "win32" ? ["cmd", ["/c", "start", "", file]] : ["xdg-open", [file]]
+  const child = spawn(cmd, args, { detached: true, stdio: "ignore" })
+  child.on("error", () => {})
+  child.unref()
+}

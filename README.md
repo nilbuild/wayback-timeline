@@ -4,8 +4,9 @@ See how any website's homepage changed over time. `wayback-timeline` goes throug
 
 ```sh
 npx wayback-timeline stripe.com
-open stripe.com/index.html
 ```
+
+When it finishes, the page opens in your browser.
 
 The page shows every design as a grid or a list, with a year filter and a full-size viewer you can step through with the arrow keys. Each design shows when it went live, how long it lasted and a link to the capture on the Wayback Machine.
 
@@ -56,6 +57,7 @@ wayback-timeline example.com/blog --from 2010 --to 2020
 | `--out <dir>` | `./<site>` | Output folder |
 | `--cache <dir>` | `./.wayback-cache` | Screenshot cache |
 | `--fresh` | off | Ignore cached screenshots for this site and settings |
+| `--no-open` | off | Don't open the page in your browser when done |
 
 ## How it works
 
