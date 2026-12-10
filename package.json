@@ -1,0 +1,34 @@
+{
+  "name": "wayback-timeline",
+  "version": "0.1.0",
+  "description": "See how any website's homepage changed over time: screenshots every distinct design from the Wayback Machine into one shareable page",
+  "keywords": [
+    "wayback-machine",
+    "internet-archive",
+    "web-archive",
+    "screenshot",
+    "website-history",
+    "redesign",
+    "timeline",
+    "playwright",
+    "cli"
+  ],
+  "author": "Kamran Ahmed",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "wayback-timeline": "bin/wayback-timeline.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "templates"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6"
+  }
+}
